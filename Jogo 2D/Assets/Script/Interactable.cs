@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class Interactable : MonoBehaviour
 {
@@ -31,6 +32,7 @@ public class Interactable : MonoBehaviour
     public void EsconderETravar()
     {
         bloqueado = true;
+
         if (textoInteracao != null)
         {
             textoInteracao.SetActive(false);
@@ -40,6 +42,7 @@ public class Interactable : MonoBehaviour
     public void Destravar()
     {
         bloqueado = false;
+
         if (playerPerto && textoInteracao != null)
         {
             textoInteracao.SetActive(true);

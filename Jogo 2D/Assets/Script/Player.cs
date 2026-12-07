@@ -51,6 +51,9 @@ public class Player : MonoBehaviour
     // --- Morte do Player ----
     // public GameOver gameOverManager;
 
+    // public GameObject mensagemDoubleJump;
+    private GameObject mensagemDoubleJump;
+
     private GameObject orbPerto;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -83,6 +86,13 @@ public class Player : MonoBehaviour
         {
             attackPosX = Mathf.Abs(attackPos.localPosition.x);
         }
+
+        mensagemDoubleJump = GameObject.Find("MensagemDoubleJump");
+
+        if (mensagemDoubleJump != null)
+        {
+            mensagemDoubleJump.SetActive(false);
+        }
     }
 
     void Update()
@@ -95,6 +105,13 @@ public class Player : MonoBehaviour
         {
             temDoubleJump = true;
             extraJump = extraJumpValue;
+
+            EncontrarMensagem();
+
+            if (mensagemDoubleJump != null)
+            {
+                StartCoroutine(MostrarMensagemDoubleJump());
+            }
 
             Destroy(orbPerto);
             orbPerto = null;
@@ -139,7 +156,8 @@ public class Player : MonoBehaviour
         }
 
         // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada) ---
-        if (temEspada)
+       // if (temEspada)
+       if(true)
         {
             if (timeBtwAttack <= 0)
             {
@@ -173,6 +191,31 @@ public class Player : MonoBehaviour
         }
 
         SetAnimation(moveInput);
+    }
+
+    void EncontrarMensagem()
+{
+    GameObject[] objetos = Resources.FindObjectsOfTypeAll<GameObject>();
+
+    foreach (GameObject obj in objetos)
+    {
+        if (obj.name == "MensagemDoubleJump" && obj.scene.IsValid())
+        {
+            mensagemDoubleJump = obj;
+            return;
+        }
+    }
+
+    Debug.LogWarning("MensagemDoubleJump não foi encontrada!");
+}
+
+    IEnumerator MostrarMensagemDoubleJump()
+    {
+        mensagemDoubleJump.SetActive(true);
+
+        yield return new WaitForSeconds(3f);
+
+        mensagemDoubleJump.SetActive(false);
     }
 
     private void ChamarTakeDamageNaHierarquia(Transform alvo, int dano, Vector3 origemAtaque)
