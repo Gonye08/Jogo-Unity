@@ -171,7 +171,7 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 18522884707450976
   m_FalloffIntensity: 0.5
-  m_Color: {r: 0.34262496, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.77254903, g: 1, b: 0.654902, a: 1}
   m_Intensity: 20
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -12316,7 +12316,7 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 18522884707450976
   m_FalloffIntensity: 0.5
-  m_Color: {r: 0.34262496, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.77254903, g: 1, b: 0.654902, a: 1}
   m_Intensity: 20
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -12340,8 +12340,8 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 0
   m_PointLightOuterAngle: 180
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 6
+  m_PointLightInnerRadius: 1.46
+  m_PointLightOuterRadius: 3.96
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -12861,7 +12861,7 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 18522884707450976
   m_FalloffIntensity: 0.5
-  m_Color: {r: 0.34262496, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.77254903, g: 1, b: 0.654902, a: 1}
   m_Intensity: 20
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -12885,8 +12885,8 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 0
   m_PointLightOuterAngle: 180
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 6
+  m_PointLightInnerRadius: 2.67
+  m_PointLightOuterRadius: 4.6
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
