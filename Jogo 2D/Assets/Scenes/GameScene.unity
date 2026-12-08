@@ -8787,8 +8787,8 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 1.19
-  m_PointLightOuterRadius: 1.42
+  m_PointLightInnerRadius: 1.6
+  m_PointLightOuterRadius: 1.84
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -11761,6 +11761,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   damage: 1
+  attackAnimationName: playerattack
+  attackAnimDuration: 0.35
+  inverterAtaqueFlipX: 0
   extraJumpValue: 1
   temDoubleJump: 0
 --- !u!95 &1414482327
@@ -13271,8 +13274,8 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 1.19
-  m_PointLightOuterRadius: 1.42
+  m_PointLightInnerRadius: 1.47
+  m_PointLightOuterRadius: 1.81
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
