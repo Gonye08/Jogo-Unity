@@ -1,28 +1,31 @@
 fileFormatVersion: 2
-guid: c9815063c424ea14db2cd8d2509f0379
+guid: d1de2e582a5cb354f91dd8ec49f27e4a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5912800498141821623
-    second: boss1_0
+      213: -5583368471040983850
+    second: palcas_0
   - first:
-      213: -9105331306048479804
-    second: boss1_1
+      213: -5581213938464637919
+    second: palcas_1
   - first:
-      213: 8154714906654525903
-    second: boss1_2
+      213: -767850762172236923
+    second: palcas_2
   - first:
-      213: 1733251235933242298
-    second: boss1_3
+      213: -3712586139370881305
+    second: palcas_3
   - first:
-      213: -6154103147815349635
-    second: boss1_4
+      213: -1840731268658554267
+    second: palcas_4
   - first:
-      213: -1018667216510593407
-    second: boss1_5
+      213: -3702462436195374723
+    second: palcas_5
   - first:
-      213: 5862469834063717086
-    second: boss1_6
+      213: 8383964987035229243
+    second: palcas_6
+  - first:
+      213: -1144823027983842746
+    second: palcas_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +58,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -69,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 10
+  spritePixelsToUnits: 180
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -118,155 +121,177 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: boss1_0
+      name: palcas_0
       rect:
         serializedVersion: 2
-        x: 105
-        y: 407
-        width: 66
-        height: 39
+        x: 326
+        y: 537
+        width: 222
+        height: 277
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9450188364381fda0800000000000000
-      internalID: -5912800498141821623
+      spriteID: 6dc7c7125f3e382b0800000000000000
+      internalID: -5583368471040983850
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boss1_1
+      name: palcas_1
       rect:
         serializedVersion: 2
-        x: 347
-        y: 407
-        width: 67
-        height: 34
-      alignment: 9
-      pivot: {x: 0.5, y: 0.58451664}
+        x: 656
+        y: 537
+        width: 228
+        height: 277
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4cd9cb45b6d53a180800000000000000
-      internalID: -9105331306048479804
+      spriteID: 12c3b565e7b8b82b0800000000000000
+      internalID: -5581213938464637919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boss1_2
+      name: palcas_2
       rect:
         serializedVersion: 2
-        x: 112
-        y: 294
-        width: 60
-        height: 39
+        x: 969
+        y: 537
+        width: 261
+        height: 277
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fc9c9b7800e5b2170800000000000000
-      internalID: 8154714906654525903
+      spriteID: 58bf530dccb0855f0800000000000000
+      internalID: -767850762172236923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boss1_3
+      name: palcas_3
       rect:
         serializedVersion: 2
-        x: 352
-        y: 304
-        width: 60
-        height: 39
+        x: 1315
+        y: 536
+        width: 261
+        height: 278
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab3ce40e0debd0810800000000000000
-      internalID: 1733251235933242298
+      spriteID: 7ee72cc839e3a7cc0800000000000000
+      internalID: -3712586139370881305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boss1_4
+      name: palcas_4
       rect:
         serializedVersion: 2
-        x: 112
-        y: 174
-        width: 60
-        height: 39
+        x: 304
+        y: 173
+        width: 255
+        height: 300
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d725a5bfacb389aa0800000000000000
-      internalID: -6154103147815349635
+      spriteID: 56a17ace9a86476e0800000000000000
+      internalID: -1840731268658554267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boss1_5
+      name: palcas_5
       rect:
         serializedVersion: 2
-        x: 347
-        y: 167
-        width: 67
-        height: 33
+        x: 645
+        y: 173
+        width: 261
+        height: 300
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 186dc8f4097fcd1f0800000000000000
-      internalID: -1018667216510593407
+      spriteID: d79e850e7063e9cc0800000000000000
+      internalID: -3702462436195374723
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boss1_6
+      name: palcas_6
       rect:
         serializedVersion: 2
-        x: 105
-        y: 47
-        width: 66
-        height: 39
+        x: 975
+        y: 173
+        width: 260
+        height: 300
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ed2afcdd04dab5150800000000000000
-      internalID: 5862469834063717086
+      spriteID: b3c1c8d4cb3d95470800000000000000
+      internalID: 8383964987035229243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: palcas_7
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 173
+        width: 259
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64206568585cc10f0800000000000000
+      internalID: -1144823027983842746
       vertices: []
       indices: 
       edges: []
@@ -275,7 +300,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 013adee2da79be34b8f6cc224f4fffd4
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -285,13 +310,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      boss1_0: -5912800498141821623
-      boss1_1: -9105331306048479804
-      boss1_2: 8154714906654525903
-      boss1_3: 1733251235933242298
-      boss1_4: -6154103147815349635
-      boss1_5: -1018667216510593407
-      boss1_6: 5862469834063717086
+      palcas_0: -5583368471040983850
+      palcas_1: -5581213938464637919
+      palcas_2: -767850762172236923
+      palcas_3: -3712586139370881305
+      palcas_4: -1840731268658554267
+      palcas_5: -3702462436195374723
+      palcas_6: 8383964987035229243
+      palcas_7: -1144823027983842746
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
