@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
     private Rigidbody2D rb;
     private bool isGrounded;
 
-    // --- ANIMAÇÃO ------------------------
+    // --- ANIMAï¿½ï¿½O ------------------------
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private string currentAnimation = "";
@@ -47,6 +47,19 @@ public class Player : MonoBehaviour
     private float groundGraceTime = 0.15f;  //pro efeito do coyote time (aquela cena dos milissegundos para aterrizar no chao)
     private float groundTimer;
     private bool coyoteJumpUsed;
+    // -- Para O Boss2 ----------------------
+    private float externalKnockbackTimer = 0f;
+    private float externalKnockbackVelX = 0f;
+
+    public void ReceberKnockbackExterno(Vector2 impulse)
+    {
+        externalKnockbackVelX = impulse.x;
+        externalKnockbackTimer = 0.15f;
+        if (rb != null && impulse.y > 0f)
+        {
+            rb.linearVelocity = new Vector2(impulse.x, impulse.y);
+        }
+    }
 
     // --- Morte do Player ----
     // public GameOver gameOverManager;
@@ -155,14 +168,30 @@ public class Player : MonoBehaviour
             }
         }
 
-        // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada) ---
-       if (temEspada)     
+        // --- SISTEMA DE ATAQUE (Sï¿½ ataca se tiver a espada e nï¿½o estiver a animar ataque) ---
+        if (attackTimer > 0f)
         {
-            if (timeBtwAttack <= 0)
+            attackTimer -= Time.deltaTime;
+        }
+
+        if (temEspada)
+        {
+            if (timeBtwAttack <= 0f && attackTimer <= 0f)
             {
                 if (Input.GetKey(KeyCode.K) && attackPos != null)
                 {
-                    timeBtwAttack = startTimeBtwAttack;
+                    timeBtwAttack = Mathf.Max(startTimeBtwAttack, attackAnimDuration);
+                    attackTimer = attackAnimDuration;
+
+                    AtualizarOrientacao();
+
+                    if (!string.IsNullOrEmpty(attackAnimationName))
+                    {
+                        currentAnimation = "";
+                        ChangeAnimationState(attackAnimationName);
+                    }
+
+
                     Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackrange, whatIsEnemies);
                     for (int i = 0; i < enemiesToDamage.Length; i++)
                     {
@@ -179,7 +208,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        // Atualizar corações da UI
+        // Atualizar coraï¿½ï¿½es da UI
         for (int i = 0; i < hearts.Length; i++)
         {
             if (i < vida) hearts[i].sprite = fullHeart;
@@ -190,6 +219,16 @@ public class Player : MonoBehaviour
         }
 
         SetAnimation(moveInput);
+        // Boss2
+        if (externalKnockbackTimer > 0f)
+        {
+            externalKnockbackTimer -= Time.deltaTime;
+            rb.linearVelocity = new Vector2(externalKnockbackVelX, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        }
     }
 
     void EncontrarMensagem()
@@ -205,7 +244,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    Debug.LogWarning("MensagemDoubleJump não foi encontrada!");
+    Debug.LogWarning("MensagemDoubleJump nï¿½o foi encontrada!");
 }
 
     IEnumerator MostrarMensagemDoubleJump()
@@ -266,7 +305,7 @@ public class Player : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
     }
 
-    // ----------------------- ANIMAÇÃO E DIREÇÃO -------------------------------
+    // ----------------------- ANIMAï¿½ï¿½O E DIREï¿½ï¿½O -------------------------------
 
     private void SetAnimation(float moveInput)
     {
@@ -361,7 +400,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Não existe GameOver nesta cena!");
+            Debug.LogError("Nï¿½o existe GameOver nesta cena!");
         }
 
         enabled = false;
