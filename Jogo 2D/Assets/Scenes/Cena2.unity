@@ -13289,11 +13289,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3714013808634208475, guid: ae1f11f363b970942ae8521c4127a219, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.7344475
+      value: 1.83
       objectReference: {fileID: 0}
     - target: {fileID: 3714013808634208475, guid: ae1f11f363b970942ae8521c4127a219, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.3054495
+      value: -17.83
       objectReference: {fileID: 0}
     - target: {fileID: 3714013808634208475, guid: ae1f11f363b970942ae8521c4127a219, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13329,7 +13329,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6958810454634939020, guid: ae1f11f363b970942ae8521c4127a219, type: 3}
       propertyPath: idChave
-      value: chave2
+      value: chave1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
