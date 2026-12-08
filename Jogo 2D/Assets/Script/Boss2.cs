@@ -32,6 +32,11 @@ public class Boss2 : MonoBehaviour
     public float playerKnockbackUpForce = 3.5f;
 
     private SpriteRenderer spriteRenderer;
+
+    [Header("Som de Dano")]
+    public AudioSource audioSource;
+    public AudioClip somDano;
+
     private Animator animator;
     private Collider2D[] bossColliders;
     private Sprite normalSprite;
@@ -122,6 +127,11 @@ public class Boss2 : MonoBehaviour
         if (health <= 0) return;
 
         health -= damage;
+
+        if (audioSource != null && somDano != null)
+        {
+            audioSource.PlayOneShot(somDano, 1f);
+        }
 
         if (!isAwake && !isWakingUp)
         {

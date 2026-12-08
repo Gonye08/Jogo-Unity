@@ -37,6 +37,11 @@ public class Enemy2 : MonoBehaviour
     public float knockbackGravity = 22f;
 
     private SpriteRenderer spriteRenderer;
+
+    [Header("Som de Dano")]
+    public AudioSource audioSource;
+    public AudioClip somDano;
+
     private Animator animator;
     private Collider2D enemyCollider;
     private Collider2D[] myColliders;
@@ -339,6 +344,11 @@ public class Enemy2 : MonoBehaviour
     public void TakeDamage(int damage, Vector3? attackerPos = null)
     {
         health -= damage;
+
+        if (audioSource != null && somDano != null)
+        {
+            audioSource.PlayOneShot(somDano, 1f);
+        }
 
         if (damageCoroutine != null)
         {

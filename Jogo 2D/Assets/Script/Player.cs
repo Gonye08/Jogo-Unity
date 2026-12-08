@@ -30,6 +30,13 @@ public class Player : MonoBehaviour
 
     // --- ESPADA / ATAQUE ------------------------
     public bool temEspada = false;
+
+    [Header("Sons da Espada")]
+    public AudioSource audioSource;
+    public AudioClip somEspada;
+    public AudioClip somDano;
+    public AudioClip somSalto;
+
     public float timeBtwAttack;
     public float startTimeBtwAttack;
     public Transform attackPos;
@@ -162,6 +169,7 @@ public class Player : MonoBehaviour
             groundTimer -= Time.deltaTime;
         }
 
+        /*
         if (Input.GetKeyDown(KeyCode.Space))
         {
             if (isGrounded || (groundTimer > 0 && !coyoteJumpUsed))
@@ -179,6 +187,30 @@ public class Player : MonoBehaviour
                 extraJump--;
             }
         }
+        */
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            if (isGrounded)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+
+                if (audioSource != null && somSalto != null)
+                {
+                    audioSource.PlayOneShot(somSalto);
+                }
+            }
+            else if (temDoubleJump && extraJump > 0)
+            {
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+
+                if (audioSource != null && somSalto != null)
+                {
+                    audioSource.PlayOneShot(somSalto);
+                }
+
+                extraJump--;
+            }
+        }
 
         // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada e não estiver a animar ataque) ---
         if (attackTimer > 0f)
@@ -193,6 +225,10 @@ public class Player : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.K) && attackPos != null)
                 {
                     timeBtwAttack = Mathf.Max(startTimeBtwAttack, attackAnimDuration);
+                    if (audioSource != null && somEspada != null)
+                    {
+                        audioSource.PlayOneShot(somEspada, 3f);
+                    }
                     attackTimer = attackAnimDuration;
 
                     AtualizarOrientacao();
@@ -400,6 +436,7 @@ public class Player : MonoBehaviour
         if (collision.gameObject.tag == "Damage")
         {
             vida -= 1;
+            TocarSomDano();
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(BlinkRed());
 
@@ -413,6 +450,7 @@ public class Player : MonoBehaviour
     public void TakeDamage(int dano)
     {
         vida -= dano;
+        TocarSomDano();
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
 
@@ -429,6 +467,15 @@ public class Player : MonoBehaviour
         spriteRenderer.color = Color.red;
         yield return new WaitForSeconds(0.1f);
         spriteRenderer.color = Color.white;
+    }
+
+    private void TocarSomDano()
+    {
+        if (audioSource != null && somDano != null)
+        {
+            audioSource.PlayOneShot(somDano, 1f);
+
+        }
     }
 
     private void Die()

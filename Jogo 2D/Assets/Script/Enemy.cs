@@ -16,6 +16,10 @@ public class Enemy : MonoBehaviour
     public float knockbackForce = 4f;
     public float knockbackDuration = 0.15f;
 
+    [Header("Som de Dano")]
+    public AudioSource audioSource;
+    public AudioClip somDano;
+
     private bool isKnockedBack;
     private Coroutine knockbackCoroutine;
 
@@ -55,6 +59,11 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(int damage, Vector3? attackerPos = null)
     {
         health -= damage;
+
+        if (audioSource != null && somDano != null)
+        {
+            audioSource.PlayOneShot(somDano, 1f);
+        }
 
         if (knockbackCoroutine != null)
         {

@@ -14,6 +14,10 @@ public class Enemy3 : MonoBehaviour
     public int projectileDamage = 1;
     public float projectileLifeTime = 5f;
 
+    [Header("Som do Projétil")]
+    public AudioClip somDisparo;
+    public float volumeDisparo = 1f;
+
     [Header("Sprites de Descanso, Acordar (6 Slides) e Projétil")]
     public Sprite idleSprite;                      // Sprite em descanso
     public Sprite[] wakeSlides = new Sprite[6];    // 6 slides para acordar (índice 5 = já acordado)
@@ -257,6 +261,11 @@ public class Enemy3 : MonoBehaviour
 
         Enemy3Projectile proj = projObj.AddComponent<Enemy3Projectile>();
         proj.Initialize(dir, projectileSpeed, projectileDamage, projectileLifeTime, transform);
+
+        if (somDisparo != null)
+        {
+            AudioSource.PlayClipAtPoint(somDisparo, spawnPos, volumeDisparo);
+        }
     }
 
     public void TakeDamage(int damage, Vector3? attackerPos = null)

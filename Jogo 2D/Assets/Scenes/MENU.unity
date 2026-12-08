@@ -1990,7 +1990,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: NOME DO JOGO
+  m_text: Edgar's Dungeon Game Experience
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 318a2e86c36ba3246a81f13e77ad1476, type: 2}
   m_sharedMaterial: {fileID: 6266681494712399259, guid: 318a2e86c36ba3246a81f13e77ad1476, type: 2}
