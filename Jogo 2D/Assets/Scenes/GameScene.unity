@@ -8677,7 +8677,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   nomeDaProximaCena: CenaFinal
   spawnPointDestino: SP_Final
-  textoInteracao: {fileID: 0}
+  textoInteracao: {fileID: 1084435102}
   offsetCanvas: {x: 0, y: 80, z: 0}
   camara: {fileID: 0}
 --- !u!1 &455918339
