@@ -156,8 +156,8 @@ public class Player : MonoBehaviour
         }
 
         // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada) ---
-       // if (temEspada)
-       if(true)
+       if (temEspada)
+       //if(true)
         {
             if (timeBtwAttack <= 0)
             {
