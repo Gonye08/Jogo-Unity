@@ -52,6 +52,19 @@ public class Player : MonoBehaviour
     private float groundGraceTime = 0.15f;  //pro efeito do coyote time (aquela cena dos milissegundos para aterrizar no chao)
     private float groundTimer;
     private bool coyoteJumpUsed;
+    // -- Para O Boss2 ----------------------
+    private float externalKnockbackTimer = 0f;
+    private float externalKnockbackVelX = 0f;
+
+    public void ReceberKnockbackExterno(Vector2 impulse)
+    {
+        externalKnockbackVelX = impulse.x;
+        externalKnockbackTimer = 0.15f;
+        if (rb != null && impulse.y > 0f)
+        {
+            rb.linearVelocity = new Vector2(impulse.x, impulse.y);
+        }
+    }
 
     // --- Morte do Player ----
     // public GameOver gameOverManager;
@@ -167,7 +180,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada) ---
+        // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada e não estiver a animar ataque) ---
         if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
@@ -175,11 +188,11 @@ public class Player : MonoBehaviour
 
         if (temEspada)
         {
-            if (timeBtwAttack <= 0f)
+            if (timeBtwAttack <= 0f && attackTimer <= 0f)
             {
                 if (Input.GetKeyDown(KeyCode.K) && attackPos != null)
                 {
-                    timeBtwAttack = startTimeBtwAttack;
+                    timeBtwAttack = Mathf.Max(startTimeBtwAttack, attackAnimDuration);
                     attackTimer = attackAnimDuration;
 
                     AtualizarOrientacao();
@@ -217,6 +230,16 @@ public class Player : MonoBehaviour
         }
 
         SetAnimation(moveInput);
+        // Boss2
+        if (externalKnockbackTimer > 0f)
+        {
+            externalKnockbackTimer -= Time.deltaTime;
+            rb.linearVelocity = new Vector2(externalKnockbackVelX, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        }
     }
 
     private void AtualizarOrientacao()

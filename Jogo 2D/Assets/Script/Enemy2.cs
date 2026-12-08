@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Enemy2 : MonoBehaviour
 {
@@ -40,6 +39,7 @@ public class Enemy2 : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Animator animator;
     private Collider2D enemyCollider;
+    private Collider2D[] myColliders;
     public int health = 3;
 
     private Sprite normalSprite;
@@ -53,9 +53,10 @@ public class Enemy2 : MonoBehaviour
     {
         moveDirection = moveDirection >= 0 ? 1 : -1;
 
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        animator = GetComponentInChildren<Animator>();
-        enemyCollider = GetComponentInChildren<Collider2D>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
+        animator = GetComponentInChildren<Animator>(true);
+        enemyCollider = GetComponentInChildren<Collider2D>(true);
+        myColliders = GetComponentsInChildren<Collider2D>(true);
 
         if (animator != null)
         {
@@ -69,7 +70,50 @@ public class Enemy2 : MonoBehaviour
             spriteRenderer.sprite = currentPhaseSprite;
         }
 
+        IgnorarColisoesComOutrosEnemy2EBoss2();
         StartCoroutine(JumpPatrol());
+    }
+
+    private void IgnorarColisoesComOutrosEnemy2EBoss2()
+    {
+        if (myColliders == null || myColliders.Length == 0) return;
+
+        // Ignora colisão com todos os outros Enemy2
+        Enemy2[] allEnemies = FindObjectsByType<Enemy2>(FindObjectsSortMode.None);
+        for (int e = 0; e < allEnemies.Length; e++)
+        {
+            Enemy2 otherEnemy = allEnemies[e];
+            if (otherEnemy == null || otherEnemy == this) continue;
+
+            Collider2D[] otherCols = otherEnemy.GetComponentsInChildren<Collider2D>(true);
+            IgnorarEntreArrays(myColliders, otherCols);
+        }
+
+        // Ignora colisão com todos os Boss2
+        Boss2[] allBosses = FindObjectsByType<Boss2>(FindObjectsSortMode.None);
+        for (int b = 0; b < allBosses.Length; b++)
+        {
+            Boss2 boss = allBosses[b];
+            if (boss == null) continue;
+
+            Collider2D[] bossCols = boss.GetComponentsInChildren<Collider2D>(true);
+            IgnorarEntreArrays(myColliders, bossCols);
+        }
+    }
+
+    private void IgnorarEntreArrays(Collider2D[] colsA, Collider2D[] colsB)
+    {
+        if (colsA == null || colsB == null) return;
+
+        for (int i = 0; i < colsA.Length; i++)
+        {
+            if (colsA[i] == null) continue;
+            for (int j = 0; j < colsB.Length; j++)
+            {
+                if (colsB[j] == null) continue;
+                Physics2D.IgnoreCollision(colsA[i], colsB[j], true);
+            }
+        }
     }
 
     private void Update()
@@ -113,14 +157,67 @@ public class Enemy2 : MonoBehaviour
         if (enemyCollider == null) return false;
 
         Bounds bounds = enemyCollider.bounds;
+        float checkDist = 0.08f;
+        Vector2 boxSize = new Vector2(Mathf.Max(0.05f, bounds.size.x * 0.8f), 0.05f);
+        Vector2 origin = new Vector2(bounds.center.x, bounds.min.y - 0.01f);
+
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, boxSize, 0f, Vector2.down, checkDist, groundLayer);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null) continue;
+            if (hit.collider.isTrigger) continue;
+            if (hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform)) continue;
+            if (hit.collider.CompareTag("Player")) continue;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool MoveVerticalSafe(float deltaY, out float hitSurfaceY)
+    {
+        hitSurfaceY = 0f;
+
+        if (enemyCollider == null || deltaY >= 0f)
+        {
+            transform.position += new Vector3(0f, deltaY, 0f);
+            return false;
+        }
+
+        float fallDistance = -deltaY;
+        Bounds bounds = enemyCollider.bounds;
+        Vector2 boxSize = new Vector2(Mathf.Max(0.05f, bounds.size.x * 0.8f), 0.05f);
         Vector2 origin = new Vector2(bounds.center.x, bounds.min.y);
-        RaycastHit2D hit = Physics2D.Raycast(origin, Vector2.down, 0.08f, groundLayer);
 
-        if (hit.collider == null) return false;
-        if (hit.collider.isTrigger) return false;
-        if (hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform)) return false;
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, boxSize, 0f, Vector2.down, fallDistance + 0.02f, groundLayer);
+        float closestDistance = float.MaxValue;
+        bool foundGround = false;
 
-        return true;
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null) continue;
+            if (hit.collider.isTrigger) continue;
+            if (hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform)) continue;
+            if (hit.collider.CompareTag("Player")) continue;
+
+            if (hit.distance < closestDistance)
+            {
+                closestDistance = hit.distance;
+                hitSurfaceY = hit.point.y;
+                foundGround = true;
+            }
+        }
+
+        if (foundGround && closestDistance <= fallDistance + 0.01f)
+        {
+            float bottomOffset = transform.position.y - enemyCollider.bounds.min.y;
+            transform.position = new Vector3(transform.position.x, hitSurfaceY + bottomOffset, transform.position.z);
+            return true;
+        }
+
+        transform.position += new Vector3(0f, deltaY, 0f);
+        return false;
     }
 
     private void TryFlipDirection()
@@ -234,9 +331,11 @@ public class Enemy2 : MonoBehaviour
                 {
                     idleTimer += Time.deltaTime;
                 }
+                yield return null;
             }
         }
     }
+
     public void TakeDamage(int damage, Vector3? attackerPos = null)
     {
         health -= damage;
@@ -302,19 +401,32 @@ public class Enemy2 : MonoBehaviour
 
         while (timer < knockbackDuration || !IsTouchingGroundBelow())
         {
-            velY -= knockbackGravity * Time.deltaTime;
+            float dt = Mathf.Min(Time.deltaTime, 0.05f);
+            velY -= knockbackGravity * dt;
 
-            if (velY < 0f && IsTouchingGroundBelow())
+            float moveX = velX * dt;
+            float moveY = velY * dt;
+
+            transform.position += new Vector3(moveX, 0f, 0f);
+
+            if (moveY < 0f)
             {
-                velY = 0f;
-                if (timer >= knockbackDuration)
+                float surfaceY;
+                if (MoveVerticalSafe(moveY, out surfaceY))
                 {
-                    break;
+                    velY = 0f;
+                    if (timer >= knockbackDuration)
+                    {
+                        break;
+                    }
                 }
             }
+            else
+            {
+                transform.position += new Vector3(0f, moveY, 0f);
+            }
 
-            transform.position += new Vector3(velX, velY, 0f) * Time.deltaTime;
-            timer += Time.deltaTime;
+            timer += dt;
             yield return null;
         }
 
