@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
     private Rigidbody2D rb;
     private bool isGrounded;
 
-    // --- ANIMAÃ‡ÃƒO ------------------------
+    // --- ANIMAÇÃO ------------------------
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private string currentAnimation = "";
@@ -37,8 +37,8 @@ public class Player : MonoBehaviour
     public LayerMask whatIsEnemies;
     public int damage = 1;
     public string attackAnimationName = "playerattack"; // Nome exato do clip no Animator
-    public float attackAnimDuration = 0.35f;          // DuraÃ§Ã£o aproximada da animaÃ§Ã£o de ataque
-    public bool inverterAtaqueFlipX = false;          // Marca se o golpe sair do lado contrÃ¡rio ao corpo
+    public float attackAnimDuration = 0.35f;          // Duração aproximada da animação de ataque
+    public bool inverterAtaqueFlipX = false;          // Marca se o golpe sair do lado contrário ao corpo
 
     private float attackPosX;
     private float attackTimer;
@@ -180,7 +180,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        // --- SISTEMA DE ATAQUE (SÃ³ ataca se tiver a espada e nÃ£o estiver a animar ataque) ---
+        // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada e não estiver a animar ataque) ---
         if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
@@ -219,7 +219,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        // Atualizar coraÃ§Ãµes da UI
+        // Atualizar corações da UI
         for (int i = 0; i < hearts.Length; i++)
         {
             if (i < vida) hearts[i].sprite = fullHeart;
@@ -274,7 +274,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        Debug.LogWarning("MensagemDoubleJump nÃ£o foi encontrada!");
+        Debug.LogWarning("MensagemDoubleJump não foi encontrada!");
     }
 
     IEnumerator MostrarMensagemDoubleJump()
@@ -336,7 +336,7 @@ public class Player : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
     }
 
-    // ----------------------- ANIMAÃ‡ÃƒO E DIREÃ‡ÃƒO -------------------------------
+    // ----------------------- ANIMAÇÃO E DIREÇÃO -------------------------------
 
     private void SetAnimation(float moveInput)
     {
@@ -351,7 +351,7 @@ public class Player : MonoBehaviour
 
         AtualizarOrientacao();
 
-        // MantÃ©m a animaÃ§Ã£o de ataque enquanto attackTimer estiver ativo
+        // Mantém a animação de ataque enquanto attackTimer estiver ativo
         if (attackTimer > 0f)
         {
             return;
@@ -431,7 +431,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            Debug.LogError("NÃ£o existe GameOver nesta cena!");
+            Debug.LogError("Não existe GameOver nesta cena!");
         }
 
         enabled = false;
@@ -446,4 +446,3 @@ public class Player : MonoBehaviour
         }
     }
 }
-
