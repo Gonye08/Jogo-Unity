@@ -410,6 +410,20 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void TakeDamage(int dano)
+    {
+        vida -= dano;
+
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+
+        StartCoroutine(BlinkRed());
+
+        if (vida <= 0)
+        {
+            Die();
+        }
+    }
+
     private IEnumerator BlinkRed()
     {
         spriteRenderer.color = Color.red;

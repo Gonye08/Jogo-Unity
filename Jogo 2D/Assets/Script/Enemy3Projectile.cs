@@ -23,6 +23,7 @@ public class Enemy3Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        /*
         if (other == null || other.isTrigger) return;
         if (owner != null && (other.transform == owner || other.transform.IsChildOf(owner))) return;
 
@@ -32,6 +33,23 @@ public class Enemy3Projectile : MonoBehaviour
         }
 
         Destroy(gameObject);
+        */
+        if (other == null) return;
+
+        if (owner != null && (other.transform == owner || other.transform.IsChildOf(owner)))
+            return;
+
+        if (other.CompareTag("Player"))
+        {
+            other.SendMessageUpwards("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
+            Destroy(gameObject);
+            return;
+        }
+
+        if (!other.isTrigger)
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

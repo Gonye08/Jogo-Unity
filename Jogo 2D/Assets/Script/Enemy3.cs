@@ -209,6 +209,7 @@ public class Enemy3 : MonoBehaviour
 
     private void SpawnProjectile()
     {
+        /*
         Vector3 spawnPos;
         if (firePoint != null)
         {
@@ -218,6 +219,12 @@ public class Enemy3 : MonoBehaviour
         {
             spawnPos = transform.position + new Vector3(Mathf.Abs(fireOffset.x) * faceDirection, fireOffset.y, 0f);
         }
+        */
+        Vector3 spawnPos = transform.position + new Vector3(
+        Mathf.Abs(fireOffset.x) * faceDirection,
+        fireOffset.y,
+        0f
+        );
 
         Vector2 dir = player != null
             ? ((Vector2)player.position - (Vector2)spawnPos).normalized
