@@ -36,8 +36,13 @@ public class Player : MonoBehaviour
     public float attackrange;
     public LayerMask whatIsEnemies;
     public int damage = 1;
+    public string attackAnimationName = "playerattack"; // Nome exato do clip no Animator
+    public float attackAnimDuration = 0.35f;          // Duração aproximada da animação de ataque
+    public bool inverterAtaqueFlipX = false;          // Marca se o golpe sair do lado contrário ao corpo
 
     private float attackPosX;
+    private float attackTimer;
+    private bool aOlharParaDireita = true;
 
     // --- DOUBLE JUMP ------------------------
     public int extraJumpValue = 1;
@@ -86,6 +91,13 @@ public class Player : MonoBehaviour
         {
             attackPosX = Mathf.Abs(attackPos.localPosition.x);
         }
+
+        if (spriteRenderer != null)
+        {
+            aOlharParaDireita = spriteRenderer.flipX;
+        }
+
+        AtualizarOrientacao();
 
         mensagemDoubleJump = GameObject.Find("MensagemDoubleJump");
 
@@ -156,14 +168,28 @@ public class Player : MonoBehaviour
         }
 
         // --- SISTEMA DE ATAQUE (Só ataca se tiver a espada) ---
-       // if (temEspada)
-       if(true)
+        if (attackTimer > 0f)
         {
-            if (timeBtwAttack <= 0)
+            attackTimer -= Time.deltaTime;
+        }
+
+        if (temEspada)
+        {
+            if (timeBtwAttack <= 0f)
             {
-                if (Input.GetKey(KeyCode.K) && attackPos != null)
+                if (Input.GetKeyDown(KeyCode.K) && attackPos != null)
                 {
                     timeBtwAttack = startTimeBtwAttack;
+                    attackTimer = attackAnimDuration;
+
+                    AtualizarOrientacao();
+
+                    if (!string.IsNullOrEmpty(attackAnimationName))
+                    {
+                        currentAnimation = "";
+                        ChangeAnimationState(attackAnimationName);
+                    }
+
                     Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackrange, whatIsEnemies);
                     for (int i = 0; i < enemiesToDamage.Length; i++)
                     {
@@ -193,21 +219,40 @@ public class Player : MonoBehaviour
         SetAnimation(moveInput);
     }
 
-    void EncontrarMensagem()
-{
-    GameObject[] objetos = Resources.FindObjectsOfTypeAll<GameObject>();
-
-    foreach (GameObject obj in objetos)
+    private void AtualizarOrientacao()
     {
-        if (obj.name == "MensagemDoubleJump" && obj.scene.IsValid())
+        if (spriteRenderer != null)
         {
-            mensagemDoubleJump = obj;
-            return;
+            bool flip = aOlharParaDireita;
+            if (attackTimer > 0f && inverterAtaqueFlipX)
+            {
+                flip = !flip;
+            }
+            spriteRenderer.flipX = flip;
+        }
+
+        if (attackPos != null)
+        {
+            float dirX = aOlharParaDireita ? attackPosX : -attackPosX;
+            attackPos.localPosition = new Vector3(dirX, attackPos.localPosition.y, attackPos.localPosition.z);
         }
     }
 
-    Debug.LogWarning("MensagemDoubleJump não foi encontrada!");
-}
+    void EncontrarMensagem()
+    {
+        GameObject[] objetos = Resources.FindObjectsOfTypeAll<GameObject>();
+
+        foreach (GameObject obj in objetos)
+        {
+            if (obj.name == "MensagemDoubleJump" && obj.scene.IsValid())
+            {
+                mensagemDoubleJump = obj;
+                return;
+            }
+        }
+
+        Debug.LogWarning("MensagemDoubleJump não foi encontrada!");
+    }
 
     IEnumerator MostrarMensagemDoubleJump()
     {
@@ -262,6 +307,7 @@ public class Player : MonoBehaviour
             atual = atual.parent;
         }
     }
+
     private void FixedUpdate()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
@@ -273,19 +319,19 @@ public class Player : MonoBehaviour
     {
         if (moveInput > 0.1f)
         {
-            spriteRenderer.flipX = true;
-            if (attackPos != null)
-            {
-                attackPos.localPosition = new Vector3(attackPosX, attackPos.localPosition.y, attackPos.localPosition.z);
-            }
+            aOlharParaDireita = true;
         }
         else if (moveInput < -0.1f)
         {
-            spriteRenderer.flipX = false;
-            if (attackPos != null)
-            {
-                attackPos.localPosition = new Vector3(-attackPosX, attackPos.localPosition.y, attackPos.localPosition.z);
-            }
+            aOlharParaDireita = false;
+        }
+
+        AtualizarOrientacao();
+
+        // Mantém a animação de ataque enquanto attackTimer estiver ativo
+        if (attackTimer > 0f)
+        {
+            return;
         }
 
         if (isGrounded)
@@ -377,4 +423,3 @@ public class Player : MonoBehaviour
         }
     }
 }
-

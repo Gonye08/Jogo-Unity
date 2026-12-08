@@ -11719,15 +11719,18 @@ MonoBehaviour:
   - {fileID: 1283131311}
   - {fileID: 1836156235}
   - {fileID: 402223642}
-  temEspada: 0
+  temEspada: 1
   timeBtwAttack: 0
   startTimeBtwAttack: 0.5
   attackPos: {fileID: 1784490274}
-  attackrange: 0.85
+  attackrange: 1.81
   whatIsEnemies:
     serializedVersion: 2
     m_Bits: 8
   damage: 1
+  attackAnimationName: playerattack
+  attackAnimDuration: 1.03
+  inverterAtaqueFlipX: 1
   extraJumpValue: 1
   temDoubleJump: 0
 --- !u!95 &1414482327
