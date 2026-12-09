@@ -38,6 +38,9 @@ public class Player : MonoBehaviour
     public AudioClip somDano;
     public AudioClip somSalto;
 
+    [Header("Sons dos Colecionáveis")]    
+    public AudioClip somRecolher;
+
     public float timeBtwAttack;
     public float startTimeBtwAttack;
     public Transform attackPos;
@@ -142,6 +145,11 @@ public class Player : MonoBehaviour
             temDoubleJump = true;
             extraJump = extraJumpValue;
 
+            if (audioSource != null && somRecolher != null)
+            {
+                audioSource.PlayOneShot(somRecolher);
+            }
+
             EncontrarMensagem();
 
             if (mensagemDoubleJump != null)
@@ -233,7 +241,7 @@ public class Player : MonoBehaviour
 
                     if (audioSource != null && somEspada != null)
                     {
-                        audioSource.PlayOneShot(somEspada, 3f);
+                        audioSource.PlayOneShot(somEspada, 7f);
                     }
 
                     attackTimer = attackAnimDuration;

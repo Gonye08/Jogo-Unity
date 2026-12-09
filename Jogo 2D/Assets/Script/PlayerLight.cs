@@ -7,6 +7,9 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     private bool nearOrb = false;
 
+    public AudioSource audioSource;
+    public AudioClip somRecolher;
+
     void Start()
     {
         // A luz começa desligada
@@ -43,6 +46,12 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         // Ativa a luz do jogador
         playerLight.SetActive(true);
+
+        // Reproduz o som de recolha
+        if (audioSource != null && somRecolher != null)
+        {
+            audioSource.PlayOneShot(somRecolher);
+        }
 
         // Destrói a esfera
         GameObject orb = GameObject.FindGameObjectWithTag("LightOrb");

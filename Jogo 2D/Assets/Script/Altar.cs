@@ -7,6 +7,9 @@ public class Altar : MonoBehaviour
     private bool playerPerto;
     private bool jaInteragiu;
 
+    public AudioSource audioSource;
+    public AudioClip somRecolher;
+
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -19,6 +22,12 @@ public class Altar : MonoBehaviour
         {
             animator.SetTrigger("RetirarEspada");
             jaInteragiu = true;
+
+            // Reproduz o som de recolha da espada
+            if (audioSource != null && somRecolher != null)
+            {
+                audioSource.PlayOneShot(somRecolher);
+            }
 
             // Encontra o Player na cena e ativa a espada dele
             Player player = FindAnyObjectByType<Player>();

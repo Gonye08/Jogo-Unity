@@ -307,7 +307,7 @@ MonoBehaviour:
   knockbackForce: 4
   knockbackDuration: 0.15
   audioSource: {fileID: 392196371394545762}
-  somDano: {fileID: 8300000, guid: 62a2c4e78bac094468e11dd714e19712, type: 3}
+  somDano: {fileID: 8300000, guid: bf24a24f5c28ddb4894811fdb1851d21, type: 3}
 --- !u!82 &392196371394545762
 AudioSource:
   m_ObjectHideFlags: 0
