@@ -11535,7 +11535,7 @@ MonoBehaviour:
   - {fileID: 1283131311}
   - {fileID: 1836156235}
   - {fileID: 402223642}
-  temEspada: 1
+  temEspada: 0
   audioSource: {fileID: 1414482330}
   somEspada: {fileID: 8300000, guid: f5593c30271193a49ac706ed0d2a5444, type: 3}
   somDano: {fileID: 8300000, guid: 0f0028e0f1668cf4998b6bc7fc4115cd, type: 3}
