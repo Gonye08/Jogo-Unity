@@ -378,7 +378,7 @@ MonoBehaviour:
   player: {fileID: 0}
   targetFloorCollider: {fileID: 1595260386557300288}
   moveSpeed: 6
-  fallSpeed: 13
+  fallSpeed: 10
   riseSpeed: 30
   moveDirection: 1
   detectionAreaSize: {x: 30, y: 8}
