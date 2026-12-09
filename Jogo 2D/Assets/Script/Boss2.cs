@@ -22,7 +22,7 @@ public class Boss2 : MonoBehaviour
 
     [Header("Ritmo de Ataque (Cuspir)")]
     public float spitInterval = 4f;               // A cada X segundos tenta cuspir um Enemy2
-    public int maxActiveEnemies = 6;              // Limite opcional de Enemy2 ativos em simultâneo (0 ou menos = sem limite)
+    public int maxActiveEnemies = 6;              // Máximo de Enemy2 VIVOS em simultâneo (0 ou menos = sem limite)
 
     [Header("Dano Recebido e Knockback no Player")]
     public int health = 20;
@@ -240,7 +240,7 @@ public class Boss2 : MonoBehaviour
             float halfSpit = Mathf.Max(0.05f, spitDuration * 0.5f);
             yield return new WaitForSeconds(halfSpit);
 
-            StartCoroutine(SpawnEnemy2FromMouthRoutine());
+            yield return StartCoroutine(SpawnEnemy2FromMouthRoutine());
 
             yield return new WaitForSeconds(Mathf.Max(0f, spitDuration - halfSpit));
 
@@ -288,7 +288,6 @@ public class Boss2 : MonoBehaviour
         Collider2D[] newColliders = spawnedObj.GetComponentsInChildren<Collider2D>(true);
         RegistrarEIgnorarColisoesEntreEnemy2(newColliders);
 
-        // Espera 1 frame para garantir que todos os colliders filhos/iniciais existem e aplica novamente
         yield return null;
 
         if (spawnedObj != null)
@@ -412,7 +411,15 @@ public class Boss2 : MonoBehaviour
 
         for (int i = spawnedEnemies.Count - 1; i >= 0; i--)
         {
-            if (spawnedEnemies[i] == null)
+            GameObject enemyObj = spawnedEnemies[i];
+            if (enemyObj == null)
+            {
+                spawnedEnemies.RemoveAt(i);
+                continue;
+            }
+
+            Enemy2 enemyScript = enemyObj.GetComponentInChildren<Enemy2>(true);
+            if (enemyScript != null && enemyScript.health <= 0)
             {
                 spawnedEnemies.RemoveAt(i);
             }
@@ -422,7 +429,21 @@ public class Boss2 : MonoBehaviour
     private int ContarInimigosAtivos()
     {
         LimparReferenciasDestruidas();
-        return spawnedEnemies.Count;
+
+        int vivos = 0;
+        for (int i = 0; i < spawnedEnemies.Count; i++)
+        {
+            GameObject enemyObj = spawnedEnemies[i];
+            if (enemyObj == null) continue;
+
+            Enemy2 enemyScript = enemyObj.GetComponentInChildren<Enemy2>(true);
+            if (enemyScript == null || enemyScript.health > 0)
+            {
+                vivos++;
+            }
+        }
+
+        return vivos;
     }
 
     private IEnumerator DamageFeedback()

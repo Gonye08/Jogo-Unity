@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,9 +47,12 @@ public class Player : MonoBehaviour
     public string attackAnimationName = "playerattack"; // Nome exato do clip no Animator
     public float attackAnimDuration = 0.35f;          // Duração aproximada da animação de ataque
     public bool inverterAtaqueFlipX = false;          // Marca se o golpe sair do lado contrário ao corpo
+    public float attackHitboxDuration = 0.5f;         // Janela ativa para acertar durante o ataque
 
     private float attackPosX;
     private float attackTimer;
+    private float attackHitboxTimer = 0f;
+    private HashSet<Transform> inimigosAtingidosNoAtaque = new HashSet<Transform>();
     private bool aOlharParaDireita = true;
 
     // --- DOUBLE JUMP ------------------------
@@ -224,12 +228,17 @@ public class Player : MonoBehaviour
             {
                 if (Input.GetKeyDown(KeyCode.K) && attackPos != null)
                 {
-                    timeBtwAttack = Mathf.Max(startTimeBtwAttack, attackAnimDuration);
+                    float duracaoHitbox = Mathf.Max(0.01f, attackHitboxDuration);
+                    timeBtwAttack = Mathf.Max(startTimeBtwAttack, Mathf.Max(attackAnimDuration, duracaoHitbox));
+
                     if (audioSource != null && somEspada != null)
                     {
                         audioSource.PlayOneShot(somEspada, 3f);
                     }
+
                     attackTimer = attackAnimDuration;
+                    attackHitboxTimer = duracaoHitbox;
+                    inimigosAtingidosNoAtaque.Clear();
 
                     AtualizarOrientacao();
 
@@ -238,21 +247,18 @@ public class Player : MonoBehaviour
                         currentAnimation = "";
                         ChangeAnimationState(attackAnimationName);
                     }
-
-                    Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackrange, whatIsEnemies);
-                    for (int i = 0; i < enemiesToDamage.Length; i++)
-                    {
-                        if (enemiesToDamage[i].transform == transform || enemiesToDamage[i].transform.IsChildOf(transform))
-                            continue;
-
-                        ChamarTakeDamageNaHierarquia(enemiesToDamage[i].transform, damage, transform.position);
-                    }
                 }
             }
             else
             {
                 timeBtwAttack -= Time.deltaTime;
             }
+        }
+
+        if (attackHitboxTimer > 0f)
+        {
+            attackHitboxTimer -= Time.deltaTime;
+            VerificarGolpesDuranteAtaque();
         }
 
         // Atualizar corações da UI
@@ -276,6 +282,36 @@ public class Player : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
         }
+    }
+
+    private void VerificarGolpesDuranteAtaque()
+    {
+        if (attackPos == null) return;
+
+        Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackrange, whatIsEnemies);
+        for (int i = 0; i < enemiesToDamage.Length; i++)
+        {
+            Transform colTransform = enemiesToDamage[i].transform;
+            if (colTransform == transform || colTransform.IsChildOf(transform))
+                continue;
+
+            Transform raizInimigo = ObterRaizInimigo(colTransform);
+            if (inimigosAtingidosNoAtaque.Contains(raizInimigo))
+                continue;
+
+            inimigosAtingidosNoAtaque.Add(raizInimigo);
+            ChamarTakeDamageNaHierarquia(colTransform, damage, transform.position);
+        }
+    }
+
+    private Transform ObterRaizInimigo(Transform alvo)
+    {
+        Transform raizInimigo = alvo;
+        while (raizInimigo.parent != null && raizInimigo.parent.gameObject.layer == alvo.gameObject.layer)
+        {
+            raizInimigo = raizInimigo.parent;
+        }
+        return raizInimigo;
     }
 
     private void AtualizarOrientacao()

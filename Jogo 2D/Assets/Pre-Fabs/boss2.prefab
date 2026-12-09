@@ -206,7 +206,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boss2
   player: {fileID: 0}
   targetFloorCollider: {fileID: 4521942375144523180}
-  enemy2Prefab: {fileID: 1346483515632226796, guid: 2215affda6edb5d4bbee445cc91b8c5a, type: 3}
+  enemy2Prefab: {fileID: 1346483515632226796, guid: 5fe37bf03822f574f8507b991f1fcade, type: 3}
   mouthSpawnPoint: {fileID: 3514082829371260641}
   mouthOffset: {x: 1.2, y: 0.3}
   spitLaunchVelocity: {x: 4.5, y: 3.5}
@@ -217,7 +217,7 @@ MonoBehaviour:
   spitSprite: {fileID: -1531041560242935501, guid: 748b6abf6c797bc458c27d989d2b9bb4, type: 3}
   spitDuration: 1
   spitInterval: 1
-  maxActiveEnemies: 20
+  maxActiveEnemies: 14
   health: 15
   damageSprite: {fileID: 0}
   damageSpriteDuration: 0.2
